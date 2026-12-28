@@ -109,7 +109,6 @@ app.post('/api/orders', (req, res) => {
     const { name, phone, service, title, description } = req.body;
     if (!name || name.trim().length < 2) return res.status(400).json({ error: 'نام را کامل وارد کنید' });
     if (!/^09\d{9}$/.test(phone || '')) return res.status(400).json({ error: 'شماره موبایل معتبر نیست' });
-    if (!service) return res.status(400).json({ error: 'نوع خدمت را انتخاب کنید' });
     if (!title || title.trim().length < 2) return res.status(400).json({ error: 'عنوان درخواست را وارد کنید' });
     if (description && description.length > 2000) return res.status(400).json({ error: 'توضیحات خیلی طولانی است' });
 
@@ -118,7 +117,7 @@ app.post('/api/orders', (req, res) => {
     if (tries >= 10) return res.status(500).json({ error: 'خطا در تولید کد' });
 
     const order = {
-      code, name: name.trim(), phone, service,
+      code, name: name.trim(), phone, service: (service || '').trim().slice(0, 100),
       title: title.trim(),
       description: (description || '').trim(),
       status: 'جدید', amount: 0, files: [],
@@ -278,4 +277,5 @@ app.listen(PORT, () => {
   console.log('📍 پنل مدیر:    http://localhost:' + PORT + '/admin.html');
   console.log('🔑 رمز مدیر:    ' + ADMIN_PASSWORD);
   console.log('========================================\n');
+});e.log('========================================\n');
 });
