@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>برتر نت | خدمات کافی‌نت</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <h1>BARTAR NET</h1>
+        <small>سامانه هوشمند خدمات کافی‌نت</small>
+      </div>
+    </div>
+    <a href="/admin.html" class="admin-link">ورود مدیر</a>
+  </header>
+
+  <div class="hero">
+    <h2>درخواست خدمات کافی‌نت</h2>
+    <p>اطلاعاتت رو وارد کن، فایل‌ها رو بفرست و کد پیگیری بگیر. بدون نیاز به ساخت حساب!</p>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="newOrder">ثبت درخواست</button>
+    <button class="tab" data-tab="track">پیگیری سفارش</button>
+    <button class="tab" data-tab="services">خدمات و قیمت‌ها</button>
+  </nav>
+
+  <section id="newOrder" class="tab-pane">
+    <div class="card">
+      <h2>ثبت درخواست جدید</h2>
+      <div class="grid">
+        <div class="span-6">
+          <label>نام و نام خانوادگی</label>
+          <input id="name" placeholder="نام خود را وارد کنید...">
+        </div>
+        <div class="span-6">
+          <label>شماره موبایل</label>
+          <input id="phone" inputmode="tel" placeholder="09xxxxxxxxx">
+        </div>
+        <div class="span-6">
+          <label>نوع خدمت (اختیاری)</label>
+          <input id="service" placeholder="مثلاً ثبت‌نام آزمون، چاپ، بیمه...">
+        </div>
+        <div class="span-6">
+          <label>عنوان درخواست</label>
+          <input id="title" placeholder="مثلاً ثبت‌نام آزمون">
+        </div>
+        <div class="span-12">
+          <label>توضیحات درخواست</label>
+          <textarea id="description" placeholder="لطفاً جزئیات درخواست را بنویسید..."></textarea>
+        </div>
+        <div class="span-12">
+          <label>ارسال فایل و مدارک</label>
+          <input id="files" type="file" multiple>
+          <div class="muted">حداکثر ۱۵ مگابایت برای هر فایل. تا ۲۰ فایل. فرمت‌های مجاز: عکس، PDF، Word، Excel، TXT</div>
+        </div>
+      </div>
+      <div class="actions"><button id="submitOrder">ثبت درخواست</button></div>
+      <p id="orderMsg" class="notice hidden"></p>
+    </div>
+  </section>
+
+  <section id="track" class="tab-pane hidden">
+    <div class="card">
+      <h2>پیگیری سفارش</h2>
+      <p class="muted">شماره موبایل و کد پیگیری خود را وارد کنید.</p>
+      <div class="grid">
+        <div class="span-6">
+          <label>شماره موبایل</label>
+          <input id="trackPhone" inputmode="tel" placeholder="09xxxxxxxxx">
+        </div>
+        <div class="span-6">
+          <label>کد پیگیری</label>
+          <input id="trackCode" placeholder="کد ۸ رقمی" style="direction:ltr;text-align:center;letter-spacing:2px">
+        </div>
+      </div>
+      <div class="actions"><button id="trackBtn">پیگیری</button></div>
+      <p id="trackMsg" class="notice hidden"></p>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <section id="services" class="tab-pane hidden">
+    <div class="card">
+      <h2>خدمات و قیمت‌ها</h2>
+      <div id="priceList"><p class="muted">در حال بارگذاری...</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">© برتر نت | سامانه خدمات آنلاین کافی‌نت</footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
