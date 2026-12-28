@@ -50,7 +50,8 @@ $('submitOrder').onclick = async () => {
 
     if (!name || name.length < 2) throw Error('نام را کامل وارد کنید');
     if (!/^09\d{9}$/.test(phone)) throw Error('شماره موبایل معتبر نیست (نمونه: 09123456789)');
-    if (!service) throw Error('نوع خدمت را انتخاب کنید');
+    $('service').innerHTML = '<option value="">انتخاب کنید...</option>' +
+  list.map(p => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join('');
     if (!title || title.length < 2) throw Error('عنوان درخواست را وارد کنید');
 
     $('submitOrder').disabled = true;
@@ -192,4 +193,5 @@ function startChatPolling() {
 }
 function stopChatPolling() {
   if (chatTimer) { clearInterval(chatTimer); chatTimer = null; }
+}r) { clearInterval(chatTimer); chatTimer = null; }
 }
