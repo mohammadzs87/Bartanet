@@ -6,14 +6,12 @@ const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-// ⚠️ رمز مدیر — قبل از استفاده واقعی حتماً عوض کن
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'bartar-1234';
 
-/* ===== پوشه‌ها و فایل‌های داده ===== */
 const DATA_DIR = path.join(__dirname, 'data');
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
-if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR);
-if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR);
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+if (!fs.existsSync(UPLOADS_DIR)) fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 const PRICES_FILE = path.join(DATA_DIR, 'prices.json');
@@ -46,7 +44,6 @@ const savePrices = () => saveJSON(PRICES_FILE, prices);
 const saveMessages = () => saveJSON(MESSAGES_FILE, messages);
 const saveSessions = () => saveJSON(SESSIONS_FILE, sessions);
 
-/* ===== آپلود فایل ===== */
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const code = req.params.code || 'temp';
@@ -83,7 +80,6 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(UPLOADS_DIR));
 
-/* ===== احراز هویت مدیر ===== */
 function requireAdmin(req, res, next) {
   const token = req.headers['x-admin-token'] || req.query.token;
   if (!token || !sessions[token]) {
@@ -100,8 +96,6 @@ function generateCode() {
   return code;
 }
 
-/* ============ API عمومی ============ */
-
 app.get('/api/prices', (req, res) => res.json(prices));
 
 app.post('/api/orders', (req, res) => {
@@ -117,10 +111,15 @@ app.post('/api/orders', (req, res) => {
     if (tries >= 10) return res.status(500).json({ error: 'خطا در تولید کد' });
 
     const order = {
-      code, name: name.trim(), phone, service: (service || '').trim().slice(0, 100),
+      code,
+      name: name.trim(),
+      phone,
+      service: (service || '').trim().slice(0, 100),
       title: title.trim(),
       description: (description || '').trim(),
-      status: 'جدید', amount: 0, files: [],
+      status: 'جدید',
+      amount: 0,
+      files: [],
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     };
@@ -155,7 +154,6 @@ app.post('/api/orders/:code/files', upload.array('files', 20), (req, res) => {
   }
 });
 
-// پیگیری سفارش — نیازمند تطابق شماره موبایل
 app.get('/api/orders/:code', (req, res) => {
   const order = orders.find(o => o.code === req.params.code.toUpperCase());
   if (!order) return res.status(404).json({ error: 'سفارش یافت نشد' });
@@ -181,7 +179,6 @@ app.post('/api/orders/:code/messages', (req, res) => {
     if (!text || !text.trim()) return res.status(400).json({ error: 'متن پیام خالی است' });
     if (text.length > 2000) return res.status(400).json({ error: 'پیام خیلی طولانی است' });
 
-    // فقط مدیر واقعی می‌تواند پیام fromAdmin=true بفرستد
     const token = req.headers['x-admin-token'];
     const isAdmin = !!(fromAdmin && token && sessions[token]);
 
@@ -200,8 +197,6 @@ app.post('/api/orders/:code/messages', (req, res) => {
     res.status(500).json({ error: e.message });
   }
 });
-
-/* ============ API مدیر ============ */
 
 app.post('/api/admin/login', (req, res) => {
   const { password } = req.body || {};
@@ -262,20 +257,17 @@ app.get('/api/admin/stats', requireAdmin, (req, res) => {
   res.json({ total, revenue, pending });
 });
 
-/* ===== مدیریت خطا ===== */
 app.use((err, req, res, next) => {
   if (err) return res.status(400).json({ error: err.message || 'خطا' });
   next();
 });
 
-/* ===== راه‌اندازی ===== */
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log('\n========================================');
   console.log('✅ سرور برتر نت راه‌اندازی شد');
   console.log('========================================');
-  console.log('📍 سایت مشتری:  http://localhost:' + PORT);
-  console.log('📍 پنل مدیر:    http://localhost:' + PORT + '/admin.html');
-  console.log('🔑 رمز مدیر:    ' + ADMIN_PASSWORD);
+  console.log('📍 پورت:', PORT);
+  console.log('🔑 رمز مدیر:', ADMIN_PASSWORD);
   console.log('========================================\n');
-});e.log('========================================\n');
+});('========================================\n');
 });
